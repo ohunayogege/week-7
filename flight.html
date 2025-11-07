@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="https://static.readdy.ai/static/e.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyTravel - Flight Booking, Visa & Tours</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#1e40af'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <div class="bg-gray-900 text-white">
+        <div class="w-full px-6 py-2">
+            <div class="flex items-center justify-between text-sm">
+                <div class="flex items-center space-x-6">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-4 h-4 flex items-center justify-center">
+                            <i class="ri-phone-line text-xs"></i>
+                        </div>
+                        <span>24/7 Support: +1 (555) 123-4567</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-4 h-4 flex items-center justify-center">
+                            <i class="ri-mail-line text-xs"></i>
+                        </div>
+                        <span>support@skytravel.com</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <select class="bg-transparent border-none text-white text-sm">
+                        <option>USD</option>
+                        <option>EUR</option>
+                        <option>GBP</option>
+                    </select>
+                    <select class="bg-transparent border-none text-white text-sm">
+                        <option>EN</option>
+                        <option>ES</option>
+                        <option>FR</option>
+                    </select>
+                    <div class="flex items-center space-x-2">
+                        <div
+                            class="w-6 h-6 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary cursor-pointer">
+                            <i class="ri-facebook-fill text-xs"></i>
+                        </div>
+                        <div
+                            class="w-6 h-6 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary cursor-pointer">
+                            <i class="ri-twitter-fill text-xs"></i>
+                        </div>
+                        <div
+                            class="w-6 h-6 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary cursor-pointer">
+                            <i class="ri-instagram-fill text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <header class="bg-white shadow-sm">
+            <nav class="w-full px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-8">
+                        <div class="font-['Pacifico'] text-2xl text-primary font-bold">SkyTravel</div>
+                        <div class="hidden md:flex space-x-6">
+                            <a href="#" class="text-gray-700 hover:text-primary font-medium">Flights</a>
+                            <a href="#" class="text-gray-700 hover:text-primary font-medium">Visa Services</a>
+                            <a href="#" class="text-gray-700 hover:text-primary font-medium">Tours & Packages</a>
+                            <a href="#" class="text-gray-700 hover:text-primary font-medium">My Bookings</a>
+                            <a href="#" class="text-gray-700 hover:text-primary font-medium">Contact Us</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button
+                            class="text-gray-700 hover:text-primary font-medium whitespace-nowrap !rounded-button">Sign
+                            In</button>
+                        <button
+                            class="bg-primary text-white px-4 py-2 hover:bg-secondary font-medium whitespace-nowrap !rounded-button">Register</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <main>
+            <section class="relative min-h-screen flex items-center justify-center"
+                style="background-image: url('https://readdy.ai/api/search-image?query=Modern%20airport%20terminal%20with%20glass%20windows%20and%20aircraft%20in%20background%2C%20soft%20natural%20lighting%2C%20clean%20minimal%20architecture%2C%20passengers%20with%20luggage%20walking%20through%20spacious%20terminal%20halls%2C%20contemporary%20travel%20atmosphere%2C%20professional%20photography%20style%2C%20high%20resolution%2C%20bright%20and%20airy%20ambiance&width=1920&height=1080&seq=hero001&orientation=landscape'); background-size: cover; background-position: center;">
+                <div class="absolute inset-0 bg-black/40"></div>
+                <div class="relative w-full max-w-4xl mx-auto px-6 py-16 text-center">
+                    <div class="space-y-8 mb-12">
+                        <h1 class="text-6xl font-bold text-white leading-tight">
+                            Your Journey Starts Here
+                        </h1>
+                        <p class="text-2xl text-white/90 leading-relaxed max-w-3xl mx-auto">
+                            Book flights, apply for visas, and discover amazing tour packages all in one place.
+                            Experience seamless travel planning with our comprehensive services.
+                        </p>
+                        <div class="flex justify-center space-x-4">
+                            <button
+                                class="bg-primary text-white px-8 py-4 hover:bg-secondary font-medium text-lg whitespace-nowrap !rounded-button">
+                                Explore Destinations
+                            </button>
+                            <button
+                                class="border-2 border-white text-white px-8 py-4 hover:bg-white hover:text-gray-900 font-medium text-lg whitespace-nowrap !rounded-button">
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl p-10 max-w-5xl mx-auto">
+                        <div class="mb-8">
+                            <div class="flex bg-gray-100 rounded-2xl p-2 max-w-md mx-auto">
+                                <button
+                                    class="tab-btn flex-1 px-6 py-3 font-semibold bg-primary text-white rounded-xl whitespace-nowrap !rounded-button"
+                                    data-tab="oneway">One Way</button>
+                                <button
+                                    class="tab-btn flex-1 px-6 py-3 font-semibold text-gray-600 hover:text-gray-800 whitespace-nowrap !rounded-button"
+                                    data-tab="roundtrip">Round Trip</button>
+                                <button
+                                    class="tab-btn flex-1 px-6 py-3 font-semibold text-gray-600 hover:text-gray-800 whitespace-nowrap !rounded-button"
+                                    data-tab="multi">Multi-City</button>
+                            </div>
+                        </div>
+                        <form class="space-y-8">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="relative">
+                                    <label class="block text-sm font-semibold text-gray-800 mb-3">From</label>
+                                    <div class="relative">
+                                        <div
+                                            class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 flex items-center justify-center">
+                                            <i class="ri-takeoff-line text-primary text-lg"></i>
+                                        </div>
+                                        <input type="text" placeholder="Departure City"
+                                            class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-2xl text-base focus:ring-2 focus:ring-primary focus:border-primary bg-gray-50 hover:bg-white transition-colors">
+                                    </div>
+                                </div>
+                                <div class="relative">
+                                    <label class="block text-sm font-semibold text-gray-800 mb-3">To</label>
+                                    <div class="relative">
+                                        <div
+                                            class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 flex items-center justify-center">
+                                            <i class="ri-flight-land-line text-primary text-lg"></i>
+                                        </div>
+                                        <input type="text" placeholder="Destination City"
+                                            class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-2xl text-base focus:ring-2 focus:ring-primary focus:border-primary bg-gray-50 hover:bg-white transition-colors">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-3 gap-6">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-800 mb-3">Departure</label>
+                                    <input type="date"
+                                        class="w-full px-4 py-4 border-2 border-gray-200 rounded-2xl text-base focus:ring-2 focus:ring-primary focus:border-primary bg-gray-50 hover:bg-white transition-colors">
+                                </div>
+                                <div id="return-date" class="hidden">
+                                    <label class="block text-sm font-semibold text-gray-800 mb-3">Return</label>
+                                    <input type="date"
+                                        class="w-full px-4 py-4 border-2 border-gray-200 rounded-2xl text-base focus:ring-2 focus:ring-primary focus:border-primary bg-gray-50 hover:bg-white transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-800 mb-3">Passengers</label>
+                                    <div class="relative">
+                                        <button type="button"
+                                            class="passenger-btn w-full px-4 py-4 border-2 border-gray-200 rounded-2xl text-base text-left focus:ring-2 focus:ring-primary focus:border-primary bg-gray-50 hover:bg-white transition-colors whitespace-nowrap !rounded-button">
+                                            1 Adult, Economy
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-50 rounded-2xl p-6 space-y-4">
+                                <div class="flex flex-wrap items-center gap-4">
+                                    <label class="flex items-center space-x-2">
+                                        <input type="checkbox"
+                                            class="w-5 h-5 rounded border-gray-300 text-primary focus:ring-2 focus:ring-primary">
+                                        <span class="text-sm font-medium text-gray-700">Flexible dates (±3 days)</span>
+                                    </label>
+                                    <label class="flex items-center space-x-2">
+                                        <input type="checkbox"
+                                            class="w-5 h-5 rounded border-gray-300 text-primary focus:ring-2 focus:ring-primary">
+                                        <span class="text-sm font-medium text-gray-700">Include nearby airports</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-800 mb-2">Preferred Airlines
+                                        (Optional)</label>
+                                    <input type="text" placeholder="e.g., American Airlines, Delta"
+                                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-primary bg-white">
+                                </div>
+                            </div>
+                            <button type="submit"
+                                class="w-full bg-gradient-to-r from-primary to-secondary text-white py-5 hover:from-secondary hover:to-primary font-bold text-xl whitespace-nowrap !rounded-button shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all">
+                                <div class="w-6 h-6 flex items-center justify-center inline-block mr-2">
+                                    <i class="ri-search-line text-xl"></i>
+                                </div>
+                                Search Flights
+                            </button>
+                        </form>
+                    </div>
+                </div>
+    </div>
+    </section>
+    <section class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Complete Travel Solutions</h2>
+                <p class="text-xl text-gray-600">Beyond flights, we offer comprehensive travel services</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ri-passport-line text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Visa Application Services</h3>
+                    <p class="text-gray-600 mb-6">Streamline your visa application process with our expert assistance.
+                        We handle documentation, appointments, and follow-ups for over 150 countries worldwide.</p>
+                    <button
+                        class="bg-primary text-white px-6 py-3 hover:bg-secondary font-medium whitespace-nowrap !rounded-button">
+                        Apply for Visa
+                    </button>
+                </div>
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ri-map-2-line text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Tour Packages</h3>
+                    <p class="text-gray-600 mb-6">Discover curated travel experiences with our exclusive tour packages.
+                        From adventure trips to luxury getaways, find the perfect journey for every traveler.</p>
+                    <button
+                        class="bg-green-600 text-white px-6 py-3 hover:bg-green-700 font-medium whitespace-nowrap !rounded-button">
+                        Browse Tours
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-6">Why Choose SkyTravel?</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Experience unparalleled service and convenience with
+                    our comprehensive travel solutions</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8 mb-20">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ri-shield-check-line text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Secure Booking</h3>
+                    <p class="text-gray-600">Your personal and payment information is protected with industry-leading
+                        security measures.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ri-customer-service-2-line text-3xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">24/7 Support</h3>
+                    <p class="text-gray-600">Our dedicated customer service team is always ready to assist you around
+                        the clock.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ri-price-tag-3-line text-3xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Best Prices</h3>
+                    <p class="text-gray-600">We guarantee competitive prices and exclusive deals on flights, visas, and
+                        tour packages.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ri-global-line text-3xl text-orange-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Global Network</h3>
+                    <p class="text-gray-600">Access to over 500 airlines and destinations worldwide with seamless
+                        connectivity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-6">What Our Customers Say</h2>
+                <p class="text-xl text-gray-600">Real experiences from thousands of satisfied travelers</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="flex text-yellow-400">
+                            <i class="ri-star-fill text-xl"></i>
+                            <i class="ri-star-fill text-xl"></i>
+                            <i class="ri-star-fill text-xl"></i>
+                            <i class="ri-star-fill text-xl"></i>
+                            <i class="ri-star-fill text-xl"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"SkyTravel made my European vacation planning incredibly
+                        smooth. From flight booking to visa assistance, everything was handled professionally. Highly
+                        recommend!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full flex items-center justify-center mr-4">
+                            <i class="ri-user-line text-xl text-gray-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Sarah Johnson</h4>
+                            <p class="text-sm text-gray-500">Business Executive</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="flex text-yellow-400">
+                            <i class="ri-star-fill text-xl"></i>
+                            <i class="ri-star-fill text-xl"></i>
+                            <i class="ri-star-fill text-xl"></i>
+                            <i class="ri-star-fill text-xl"></i>
+                            <i class="ri-star-fill text-xl"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"The customer service is outstanding! When my flight got
+                        cancelled, their 24/7 support team quickly found me an alternative. True professionals."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full flex items-center justify-center mr-4">
+                            <i class="ri-user-line text-xl text-gray-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Michael Chen</h4>
+                            <p class="text-sm text-gray-500">Software Engineer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="flex text-yellow-400">
+                            <i class="ri-star-fill text-xl"></i>
+                            <i class="ri-star-fill text-xl"></i>
+                            <i class="ri-star-fill text-xl"></i>
+                            <i class="ri-star-fill text-xl"></i>
+                            <i class="ri-star-fill text-xl"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Best travel website I've used! The tour packages are amazing
+                        and the visa processing was hassle-free. Will definitely use again."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full flex items-center justify-center mr-4">
+                            <i class="ri-user-line text-xl text-gray-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Emily Rodriguez</h4>
+                            <p class="text-sm text-gray-500">Travel Blogger</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-primary">
+        <div class="max-w-6xl mx-auto px-6 text-center text-white">
+            <h2 class="text-4xl font-bold mb-6">Ready to Start Your Journey?</h2>
+            <p class="text-xl mb-8 opacity-90">Join millions of travelers who trust SkyTravel for their adventures</p>
+            <div class="flex justify-center space-x-4">
+                <button
+                    class="bg-white text-primary px-8 py-4 hover:bg-gray-100 font-bold text-lg whitespace-nowrap !rounded-button">
+                    Book Your Flight
+                </button>
+                <button
+                    class="border-2 border-white text-white px-8 py-4 hover:bg-white hover:text-primary font-bold text-lg whitespace-nowrap !rounded-button">
+                    Explore Tours
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Popular Destinations</h2>
+                <p class="text-xl text-gray-600">Discover amazing places around the world</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="h-48 bg-cover bg-center"
+                        style="background-image: url('https://readdy.ai/api/search-image?query=Beautiful%20Paris%20cityscape%20with%20Eiffel%20Tower%20at%20sunset%2C%20romantic%20atmosphere%2C%20golden%20hour%20lighting%2C%20iconic%20French%20architecture%2C%20tourist%20destination%20photography%2C%20high%20quality%20travel%20image%2C%20vibrant%20colors%2C%20professional%20composition&width=400&height=300&seq=dest001&orientation=landscape')">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold text-gray-900">Paris, France</h3>
+                            <span class="bg-red-100 text-red-800 text-xs font-medium px-2 py-1 rounded-full">Hot
+                                Deal</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">The City of Light awaits with its romantic charm and iconic
+                            landmarks.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-primary">From $599</span>
+                            <button
+                                class="bg-primary text-white px-4 py-2 hover:bg-secondary font-medium whitespace-nowrap !rounded-button">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="h-48 bg-cover bg-center"
+                        style="background-image: url('https://readdy.ai/api/search-image?query=Tokyo%20Japan%20skyline%20with%20modern%20skyscrapers%20and%20traditional%20elements%2C%20neon%20lights%2C%20bustling%20city%20atmosphere%2C%20futuristic%20urban%20landscape%2C%20cherry%20blossoms%2C%20high%20quality%20travel%20photography%2C%20vibrant%20metropolitan%20scene&width=400&height=300&seq=dest002&orientation=landscape')">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold text-gray-900">Tokyo, Japan</h3>
+                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-1 rounded-full">New
+                                Route</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Experience the perfect blend of tradition and modernity in Japan's
+                            capital.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-primary">From $899</span>
+                            <button
+                                class="bg-primary text-white px-4 py-2 hover:bg-secondary font-medium whitespace-nowrap !rounded-button">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="h-48 bg-cover bg-center"
+                        style="background-image: url('https://readdy.ai/api/search-image?query=New%20York%20City%20Manhattan%20skyline%20with%20iconic%20skyscrapers%2C%20Central%20Park%2C%20yellow%20taxis%2C%20urban%20energy%2C%20modern%20architecture%2C%20bustling%20street%20life%2C%20professional%20travel%20photography%2C%20dynamic%20cityscape%20view&width=400&height=300&seq=dest003&orientation=landscape')">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold text-gray-900">New York, USA</h3>
+                            <span
+                                class="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-1 rounded-full">Popular</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">The city that never sleeps offers endless adventures and
+                            experiences.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-primary">From $399</span>
+                            <button
+                                class="bg-primary text-white px-4 py-2 hover:bg-secondary font-medium whitespace-nowrap !rounded-button">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-6 py-16">
+            <div class="grid md:grid-cols-6 gap-8">
+                <div class="md:col-span-2">
+                    <div class="font-['Pacifico'] text-2xl text-primary mb-4">SkyTravel</div>
+                    <p class="text-gray-300 mb-6">Your trusted partner for seamless travel experiences. Book flights,
+                        apply for visas, and discover amazing destinations worldwide.</p>
+                    <div class="flex space-x-4">
+                        <div
+                            class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary cursor-pointer transition-colors">
+                            <i class="ri-facebook-fill text-lg"></i>
+                        </div>
+                        <div
+                            class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary cursor-pointer transition-colors">
+                            <i class="ri-twitter-fill text-lg"></i>
+                        </div>
+                        <div
+                            class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary cursor-pointer transition-colors">
+                            <i class="ri-instagram-fill text-lg"></i>
+                        </div>
+                        <div
+                            class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary cursor-pointer transition-colors">
+                            <i class="ri-linkedin-fill text-lg"></i>
+                        </div>
+                        <div
+                            class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary cursor-pointer transition-colors">
+                            <i class="ri-youtube-fill text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Services</h4>
+                    <ul class="space-y-3 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Flight Booking</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Visa Services</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Tour Packages</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Hotel Booking</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Car Rental</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Travel Insurance</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Support</h4>
+                    <ul class="space-y-3 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Manage Booking</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Check-in Online</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Flight Status</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Baggage Info</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Destinations</h4>
+                    <ul class="space-y-3 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Popular Routes</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Europe</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Asia</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">North America</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Middle East</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Oceania</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Company</h4>
+                    <ul class="space-y-3 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Press</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Partnerships</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Investor Relations</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Sustainability</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Contact Info</h4>
+                    <div class="space-y-3 text-gray-300">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-5 h-5 flex items-center justify-center">
+                                <i class="ri-phone-line text-sm"></i>
+                            </div>
+                            <span class="text-sm">+1 (555) 123-4567</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-5 h-5 flex items-center justify-center">
+                                <i class="ri-mail-line text-sm"></i>
+                            </div>
+                            <span class="text-sm">support@skytravel.com</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-5 h-5 flex items-center justify-center mt-0.5">
+                                <i class="ri-map-pin-line text-sm"></i>
+                            </div>
+                            <span class="text-sm">123 Travel Street<br>New York, NY 10001</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8">
+                <div class="flex flex-col lg:flex-row items-center justify-between space-y-4 lg:space-y-0">
+                    <div
+                        class="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-6 text-sm text-gray-400">
+                        <span>© 2024 SkyTravel. All rights reserved.</span>
+                        <div class="flex items-center space-x-4">
+                            <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                            <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                            <a href="#" class="hover:text-white transition-colors">Cookie Policy</a>
+                            <a href="#" class="hover:text-white transition-colors">Sitemap</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-gray-400">We Accept:</span>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-10 h-6 bg-gray-800 rounded flex items-center justify-center">
+                                <i class="ri-visa-fill text-sm text-blue-400"></i>
+                            </div>
+                            <div class="w-10 h-6 bg-gray-800 rounded flex items-center justify-center">
+                                <i class="ri-mastercard-fill text-sm text-red-400"></i>
+                            </div>
+                            <div class="w-10 h-6 bg-gray-800 rounded flex items-center justify-center">
+                                <i class="ri-paypal-fill text-sm text-blue-400"></i>
+                            </div>
+                            <div class="w-10 h-6 bg-gray-800 rounded flex items-center justify-center">
+                                <i class="ri-apple-fill text-sm text-white"></i>
+                            </div>
+                            <div class="w-10 h-6 bg-gray-800 rounded flex items-center justify-center">
+                                <i class="ri-google-pay-fill text-sm text-green-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-black py-4">
+            <div class="max-w-7xl mx-auto px-6">
+                <div
+                    class="flex flex-col md:flex-row items-center justify-between space-y-2 md:space-y-0 text-xs text-gray-500">
+                    <div class="flex items-center space-x-4">
+                        <span>IATA Certified</span>
+                        <span>•</span>
+                        <span>SSL Secured</span>
+                        <span>•</span>
+                        <span>PCI DSS Compliant</span>
+                        <span>•</span>
+                        <span>ISO 27001 Certified</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-4 h-4 flex items-center justify-center">
+                            <i class="ri-shield-check-line text-xs text-green-400"></i>
+                        </div>
+                        <span>Your data is protected with bank-level security</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script id="tab-functionality">
+        document.addEventListener('DOMContentLoaded', function () {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const returnDateField = document.getElementById('return-date');
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    tabBtns.forEach(b => {
+                        b.classList.remove('bg-primary', 'text-white');
+                        b.classList.add('text-gray-600');
+                    });
+                    this.classList.add('bg-primary', 'text-white');
+                    this.classList.remove('text-gray-600');
+                    const tabType = this.getAttribute('data-tab');
+                    if (tabType === 'roundtrip' || tabType === 'multi') {
+                        returnDateField.classList.remove('hidden');
+                    } else {
+                        returnDateField.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+    <script id="passenger-dropdown">
+        document.addEventListener('DOMContentLoaded', function () {
+            const passengerBtn = document.querySelector('.passenger-btn');
+            let isDropdownOpen = false;
+            passengerBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                if (!isDropdownOpen) {
+                    const dropdown = document.createElement('div');
+                    dropdown.className = 'absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg p-4 z-10 mt-1';
+                    dropdown.innerHTML = `
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium">Adults</span>
+<div class="flex items-center space-x-3">
+<button type="button" class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50" onclick="changeCount('adults', -1)">-</button>
+<span id="adults-count" class="w-8 text-center">1</span>
+<button type="button" class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50" onclick="changeCount('adults', 1)">+</button>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium">Children (2-11)</span>
+<div class="flex items-center space-x-3">
+<button type="button" class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50" onclick="changeCount('children', -1)">-</button>
+<span id="children-count" class="w-8 text-center">0</span>
+<button type="button" class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50" onclick="changeCount('children', 1)">+</button>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium">Infants (0-2)</span>
+<div class="flex items-center space-x-3">
+<button type="button" class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50" onclick="changeCount('infants', -1)">-</button>
+<span id="infants-count" class="w-8 text-center">0</span>
+<button type="button" class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50" onclick="changeCount('infants', 1)">+</button>
+</div>
+</div>
+<div class="border-t pt-4">
+<label class="block text-sm font-medium mb-2">Cabin Class</label>
+<select id="cabin-class" class="w-full border border-gray-300 rounded px-3 py-2 text-sm pr-8">
+<option>Economy</option>
+<option>Premium Economy</option>
+<option>Business</option>
+<option>First Class</option>
+</select>
+</div>
+<button type="button" class="w-full bg-primary text-white py-2 rounded hover:bg-secondary" onclick="closePassengerDropdown()">Done</button>
+</div>
+`;
+                    this.parentElement.appendChild(dropdown);
+                    isDropdownOpen = true;
+                    window.changeCount = function (type, delta) {
+                        const countElement = document.getElementById(type + '-count');
+                        let count = parseInt(countElement.textContent);
+                        count = Math.max(0, count + delta);
+                        if (type === 'adults') count = Math.max(1, count);
+                        countElement.textContent = count;
+                        updatePassengerText();
+                    };
+                    window.closePassengerDropdown = function () {
+                        dropdown.remove();
+                        isDropdownOpen = false;
+                    };
+                    window.updatePassengerText = function () {
+                        const adults = parseInt(document.getElementById('adults-count').textContent);
+                        const children = parseInt(document.getElementById('children-count').textContent);
+                        const infants = parseInt(document.getElementById('infants-count').textContent);
+                        const cabinClass = document.getElementById('cabin-class').value;
+                        let text = `${adults} Adult${adults > 1 ? 's' : ''}`;
+                        if (children > 0) text += `, ${children} Child${children > 1 ? 'ren' : ''}`;
+                        if (infants > 0) text += `, ${infants} Infant${infants > 1 ? 's' : ''}`;
+                        text += `, ${cabinClass}`;
+                        passengerBtn.textContent = text;
+                    };
+                    document.addEventListener('click', function (e) {
+                        if (!dropdown.contains(e.target) && e.target !== passengerBtn) {
+                            dropdown.remove();
+                            isDropdownOpen = false;
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+    <script>
+        !function (t, e) { var o, n, p, r; e.__SV || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
+        posthog.init('phc_t9tkQZJiyi2ps9zUYm8TDsL6qXo4YmZx0Ot5rBlAlEd', {
+            api_host: 'https://us.i.posthog.com',
+            autocapture: false,
+            capture_pageview: false,
+            capture_pageleave: false,
+            capture_performance: {
+                web_vitals: false,
+            },
+            rageclick: false,
+        })
+        window.shareKey = 'Kzj3oSL3NHWKIQFajN8rvQ';
+        window.host = 'readdy.ai';
+    </script>
+    <script src="https://static.readdy.ai/static/share.js"></script>
+</body>
+
+</html>

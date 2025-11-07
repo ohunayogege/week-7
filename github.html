@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git & GitHub for Beginners | BITBIZ NIG LIMITED</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0A2463;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-light);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.05;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+
+        nav {
+            background: var(--white);
+            padding: 1rem;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--primary-color);
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        section {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-left: 5px solid var(--accent-color);
+            padding-left: 1rem;
+        }
+
+        h3 {
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            margin-top: 2rem;
+        }
+
+        h3:first-child {
+            margin-top: 0;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        ul li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        pre {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            border-left: 4px solid var(--primary-color);
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        code {
+            background: #f3f4f6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            color: #d63384;
+            font-family: 'Monaco', 'Menlo', monospace;
+        }
+
+        .example {
+            background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 100%);
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .example::before {
+            content: "💡";
+            position: absolute;
+            top: -0.5rem;
+            left: 1rem;
+            background: var(--white);
+            padding: 0 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: 600;
+            background: rgba(59, 130, 246, 0.1);
+            padding: 0.1rem 0.3rem;
+            border-radius: 4px;
+        }
+
+        .diagram {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            margin: 1.5rem 0;
+            font-family: 'Monaco', 'Menlo', monospace;
+            border: 1px dashed var(--secondary-color);
+            position: relative;
+        }
+
+        .diagram i {
+            font-size: 1.5rem;
+            margin: 0 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        .sub-topic {
+            margin-bottom: 2rem;
+        }
+
+        .sub-topic:last-child {
+            margin-bottom: 0;
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.95rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+
+            pre {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1><i class="fas fa-code-branch"></i> Git & GitHub for Beginners</h1>
+        <p>Empowering Tomorrow's Developers | Powered by <strong>BITBIZ NIG LIMITED</strong> — in collaboration with
+            <strong>Tech & Co Hub</strong></p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#flashback" class="active">Flashback</a></li>
+            <li><a href="#today">Today's Lesson</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Flashback Section -->
+        <section id="flashback">
+            <h2><i class="fas fa-history"></i> 📘 Flashback: Previous Class Summary</h2>
+            <p>Before we dive into today's exciting topic, let's quickly recap what we learned in our last session. This
+                will help refresh your memory and connect the dots to how Git and GitHub fit into your web development
+                journey. Remember, building websites isn't just about writing code—it's about managing it smartly too!
+            </p>
+            <ul>
+                <li><strong>HTML Forms and Tables:</strong> These are like the "data collectors" of your website. Forms
+                    let users input information (e.g., a contact form), and tables organize it neatly (e.g., a price
+                    list). Think of them as the structure for handling real-world data.</li>
+                <li><strong>CSS Flexbox and Grid:</strong> These are superpowers for layout! Flexbox arranges items in a
+                    row or column (great for navigation bars), while Grid creates complex 2D layouts (like a photo
+                    gallery). They make your site look professional without the hassle.</li>
+                <li><strong>CSS Transitions and Animations:</strong> Add some magic! Transitions smoothly change styles
+                    (e.g., a button hover effect), and animations bring elements to life (e.g., a fading-in logo).
+                    They're what make websites feel interactive and fun.</li>
+            </ul>
+            <p>Great job so far! Today, we're taking a step back from the creative side and learning about
+                <strong>Git</strong> and <strong>GitHub</strong>. These tools are like a "time machine" and "team hub"
+                for your code—they help you save versions, avoid mistakes, and work with others seamlessly. Even if
+                you're coding alone, they're essential for keeping things organized.</p>
+        </section>
+
+        <!-- Today's Lesson -->
+        <section id="today">
+            <h2><i class="fas fa-graduation-cap"></i> 🎓 Today’s Class: Introduction to Git & GitHub</h2>
+
+            <div class="sub-topic">
+                <h3>1. What is Git? (The Basics Explained)</h3>
+                <p>Imagine you're writing a long story on your computer. Every time you finish a chapter, you want to
+                    save a copy so you can go back if you don't like the next part. <strong>Git</strong> is exactly that
+                    for code—it's a free tool called a <span class="highlight">version control system</span>. It records
+                    every change you make to your files, like snapshots in time, so you can rewind, compare, or branch
+                    off into new ideas without losing your work.</p>
+                <p>Why does this matter for beginners? Coding is trial and error. Git prevents disasters like "I
+                    accidentally deleted everything!" Plus, it shines in teams: multiple people can edit the same
+                    project without chaos, like passing a baton in a relay race.</p>
+
+                <div class="diagram">
+                    <div style="font-size: 1.2rem; margin-bottom: 1rem;"><strong>Your Code Journey:</strong></div>
+                    📁 <strong>Working Directory</strong> (Your current files) <i class="fas fa-arrow-right"></i>
+                    📋 <strong>Staging Area</strong> (Changes ready to save) <i class="fas fa-arrow-right"></i>
+                    💾 <strong>Repository</strong> (Saved history of all versions)
+                </div>
+
+                <p>With Git, you can:</p>
+                <ul>
+                    <li>Track every tiny change to your files, like who added what line of code.</li>
+                    <li>Go back to previous versions if something breaks—no more panic!</li>
+                    <li>Collaborate safely: Work on "experiments" without touching the main project.</li>
+                </ul>
+                <p>Pro Tip: Git is local (on your computer), but we'll connect it to the cloud next.</p>
+            </div>
+
+            <div class="sub-topic">
+                <h3>2. What is GitHub? (Your Online Code Home)</h3>
+                <p><strong>GitHub</strong> takes Git to the next level—it's a website (like a social network for code)
+                    where you store your Git "snapshots" (called repositories or "repos"). It's free for public projects
+                    and makes sharing easy. Think of Git as your personal diary on your desk, and GitHub as uploading it
+                    to the cloud so friends can read and add chapters too.</p>
+
+                <p>As a beginner, GitHub is your portfolio builder. Employers love seeing your repos—it shows you can
+                    manage real projects. It's also where open-source magic happens: Download others' code, tweak it,
+                    and contribute back!</p>
+
+                <div class="diagram">
+                    💻 <strong>Your Local Computer</strong> (Where you code)<br>
+                    <i class="fas fa-cloud-upload-alt"
+                        style="font-size: 2rem; color: var(--accent-color); display: block; margin: 0.5rem auto;"></i><br>
+                    🌐 <strong>GitHub Repository</strong> (Safe online backup & team space)<br>
+                    <small>Pull changes down (git pull) | Push updates up (git push)</small>
+                </div>
+            </div>
+
+            <div class="sub-topic">
+                <h3>3. Installing Git (Step-by-Step Setup)</h3>
+                <p>Getting Git running is like installing any app—simple and quick. Head to <a
+                        href="https://git-scm.com" target="_blank">git-scm.com</a> (works on Windows, Mac, or Linux).
+                    Download the version for your computer, run the installer, and follow the prompts (default settings
+                    are fine for beginners).</p>
+                <p>Once done, open your computer's <strong>terminal</strong> (search for "Command Prompt" on Windows,
+                    "Terminal" on Mac/Linux, or use "Git Bash" which comes with Git). Type this to check:</p>
+                <pre><code>git --version</code></pre>
+                <p>You should see something like "git version 2.XX.X". If not, double-check the install. Yay, you're
+                    ready to code with superpowers! 🚀</p>
+                <div class="example">
+                    <p><strong>Beginner Note:</strong> The terminal might look scary at first (just black screen with
+                        text), but it's your command center. Think of it as texting instructions to your
+                        computer—precise but powerful.</p>
+                </div>
+            </div>
+
+            <div class="sub-topic">
+                <h3>4. Basic Git Commands (Your Toolkit)</h3>
+                <p>Commands are like recipes—follow them step by step. We'll practice these in class, but here's your
+                    cheat sheet. Always run them in your project's folder (use <code>cd path/to/your/project</code> to
+                    navigate).</p>
+
+                <div class="example">
+                    <pre><code># Start a new project repo (like opening a new notebook)
+git init
+
+# Check what's changed (your "status report")
+git status
+
+# Add files to prepare for saving (stage them)
+git add .  # The dot means "all files"
+
+# Save your changes with a note (like hitting Ctrl+S with a label)
+git commit -m "Initial commit: Added homepage"
+
+# See your history (like flipping through notebook pages)
+git log  # Use --oneline for a quick list
+
+# Manage branches (parallel universes for features)
+git branch  # List them
+git checkout -b new-feature  # Create and jump to a new one</code></pre>
+                </div>
+                <p>Don't worry if it feels overwhelming—practice one at a time. Each command builds on the last,
+                    creating a safety net for your code.</p>
+            </div>
+
+            <div class="sub-topic">
+                <h3>5. Connecting to GitHub (Linking Local to Cloud)</h3>
+                <p>First, create a free account at <a href="https://github.com" target="_blank">github.com</a> if you
+                    haven't. Then, make a new repository (click the "+" icon > New repository). Don't add README
+                    yet—we'll do it locally.</p>
+                <p>Back in your terminal, in your project folder, link it up:</p>
+                <div class="example">
+                    <pre><code># Connect your local folder to GitHub (replace with your URL)
+git remote add origin https://github.com/yourusername/your-repo-name.git
+
+# Rename your main branch (standard practice)
+git branch -M main
+
+# Upload everything for the first time
+git push -u origin main</code></pre>
+                </div>
+                <p>Enter your GitHub username/password when asked (or set up a personal access token for security— we'll
+                    cover that later). Refresh GitHub: Your code is now online! 🎉 This "remote" connection lets you
+                    sync anytime.</p>
+            </div>
+
+            <div class="sub-topic">
+                <h3>6. Cloning a Repository (Starting with Someone Else's Project)</h3>
+                <p>Want to join a team project or learn from examples? "Cloning" copies the entire repo to your
+                    computer, including history.</p>
+                <pre><code># Download a repo (replace with real URL)
+git clone https://github.com/username/repo-name.git</code></pre>
+                <p>This creates a new folder with everything. Navigate in (<code>cd repo-name</code>), edit, then commit
+                    and push as usual. It's like forking a recipe book—copy, customize, share back!</p>
+                <div class="example">
+                    <p><strong>Why Clone?</strong> Great for studying open-source code. Search GitHub for "beginner HTML
+                        project" and clone away.</p>
+                </div>
+            </div>
+
+            <div class="sub-topic">
+                <h3>7. Collaborating with Others (Teamwork Makes the Dream Work)</h3>
+                <p>GitHub's real power? Teamwork! When others update the repo, you sync with <code>git pull</code>.
+                    After your changes, share with <code>git push</code>. Always pull first to avoid conflicts (like two
+                    people editing the same line).</p>
+                <ul>
+                    <li><code>git pull origin main</code> → Download latest team changes (safer than "fetch").</li>
+                    <li><code>git push origin main</code> → Upload your brilliant updates.</li>
+                </ul>
+                <div class="diagram">
+                    👩‍💻 <strong>You (Local Machine)</strong> <br>
+                    ↕️ <strong>Sync Changes</strong> (Pull latest | Push updates) <br>
+                    👨‍💻 <strong>Team (GitHub)</strong> <br>
+                    <small>Conflicts? Git highlights them—fix like a puzzle!</small>
+                </div>
+                <p>As newbies, start with "forking" repos on GitHub (copy to your account) before contributing directly.
+                </p>
+            </div>
+
+            <div class="sub-topic">
+                <h3>8. Summary Workflow (Your Daily Routine)</h3>
+                <p>Here's the magic sequence—repeat it like brushing your teeth after coding sessions:</p>
+                <div class="diagram">
+                    <strong>1. Start:</strong> git init (or clone)<br>
+                    <strong>2. Edit:</strong> Make changes in your files<br>
+                    <strong>3. Stage:</strong> git add .<br>
+                    <strong>4. Commit:</strong> git commit -m "Descriptive message"<br>
+                    <strong>5. Push:</strong> git push origin main<br>
+                    <i class="fas fa-sync-alt" style="font-size: 1.5rem; color: var(--accent-color);"></i>
+                    <strong>Bonus: git pull</strong> before pushing!
+                </div>
+                <p>Practice this workflow today. Next class: Branches and merges for advanced collab. Questions? Ask
+                    away—we're building your tech confidence one step at a time!</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 <strong>BITBIZ NIG LIMITED</strong> | Powered by <strong>Tech & Co Hub</strong> | All Rights Reserved.
+            <i class="fas fa-heart" style="color: #ef4444;"></i> Built with Passion for Learning</p>
+    </footer>
+
+    <script>
+        // Simple smooth scrolling for nav links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+                // Update active class
+                document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,102 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+h1 {
+    text-transform: uppercase;
+}
+
+body{
+    background-color: transparent;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    margin: 10px auto;
+}
+
+.before-price {
+    font-size: 1.5rem;
+    text-decoration: double underline #035;
+}
+
+p.name {
+    font-size: 2rem;
+    text-transform:capitalize;
+}
+
+p.bala-blu {
+    text-align: justify;
+    font-size: 1.2rem;
+    word-spacing: 3px;
+    line-height: 1.5;
+    color: #eee;
+    text-shadow: 2px 2px 4px #000;
+}
+
+.navbar {
+    background-color: #040;
+    padding: 10px 30px;
+}
+
+ul {
+    margin-top: 10px;
+    margin-left: 20px;
+    list-style-type: none;
+}
+
+ul li {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    display: inline-block;
+    color: red;
+    background-color: #000;
+    margin-left: 12px;
+}
+
+img.circle-image {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    right: 10%;
+}
+
+@media (max-width: 768px) {
+    img.circle-image {
+        display: none;
+    }
+}
+
+.box-content {
+    background-color: #000;
+}
+
+.background {
+    background-image: url('bg.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    object-fit: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    height: 100vh;
+    width: 100%;
+}
+
+.background p {
+    padding: 20px;
+    font-size: 1.5rem;
+    text-align: center;
+}

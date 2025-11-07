@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 7: HTML & CSS Class | BITBIZ NIG LIMITED</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0A2463;
+            --accent: #ff006e;
+            --light: #f9fafc;
+            --dark: #1e1e1e;
+            --gray: #f4f4f4;
+            --border: #ddd;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #0d2d7a);
+            color: #fff;
+            text-align: center;
+            padding: 3rem 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.05);
+            transform: skewY(-3deg);
+            z-index: 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            margin: 0.5rem 0 0;
+        }
+
+        .week-info {
+            font-size: 1.1rem;
+            margin-top: 0.75rem;
+            opacity: 0.9;
+        }
+
+        .datetime {
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            font-weight: 500;
+            opacity: 0.85;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 14px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        h2 {
+            color: var(--primary);
+            border-left: 6px solid var(--accent);
+            padding-left: 14px;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        h3 {
+            color: var(--dark);
+            margin: 2rem 0 1rem;
+            font-size: 1.4rem;
+            position: relative;
+            padding-left: 10px;
+        }
+
+        h3::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        h4 {
+            color: var(--primary);
+            margin: 1.5rem 0 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        pre {
+            background: var(--gray);
+            padding: 1.5rem;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-size: 0.95rem;
+            border-left: 4px solid var(--accent);
+            margin: 1.5rem 0;
+        }
+
+        code {
+            color: #000000;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 700;
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--primary), #0d2d7a);
+            color: #fff;
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.95rem;
+            margin-top: 3rem;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .example {
+            background: #eef3ff;
+            padding: 1.5rem;
+            border-left: 5px solid var(--primary);
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .example::before {
+            content: 'Example';
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Form Styles */
+        form {
+            display: grid;
+            gap: 1.2rem;
+            max-width: 600px;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        input,
+        select,
+        textarea {
+            padding: 0.85rem;
+            border: 1.5px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 0, 110, 0.15);
+            transform: scale(1.02);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #aaa;
+        }
+
+        button {
+            background: var(--primary);
+            color: #fff;
+            padding: 0.9rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            align-self: start;
+        }
+
+        button:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 0, 110, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: var(--primary);
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background-color: #f8f9ff;
+            transition: background 0.2s ease;
+        }
+
+        caption {
+            caption-side: top;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        /* Layout Examples */
+        .flex-example,
+        .grid-example {
+            display: grid;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .flex-example {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        .flex-box,
+        .grid-box {
+            background: var(--primary);
+            color: #fff;
+            padding: 1.8rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .flex-box::before,
+        .grid-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .flex-box:hover::before,
+        .grid-box:hover::before {
+            transform: scaleX(1);
+        }
+
+        .flex-box:hover,
+        .grid-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(10, 36, 99, 0.25);
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animated-box {
+            background: linear-gradient(135deg, #eef3ff, #f0f5ff);
+            padding: 1.5rem;
+            border-radius: 10px;
+            animation: fadeInUp 1s ease-out;
+            border: 1px solid #dde5ff;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            main {
+                padding: 0 1.5rem;
+            }
+
+            header h1 {
+                font-size: 2.4rem;
+            }
+
+            section {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 2.5rem 1rem;
+            }
+
+            header h1 {
+                font-size: 2.1rem;
+            }
+
+            header p {
+                font-size: 1.1rem;
+            }
+
+            .week-info,
+            .datetime {
+                font-size: 0.95rem;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            h3 {
+                font-size: 1.25rem;
+            }
+
+            form {
+                grid-template-columns: 1fr;
+            }
+
+            .flex-example,
+            .grid-example {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            th,
+            td {
+                padding: 10px;
+            }
+
+            pre {
+                padding: 1rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            header,
+            footer {
+                background: white;
+                color: black;
+            }
+
+            section {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+
+            .example,
+            pre {
+                background: #f9f9f9 !important;
+            }
+
+            button,
+            .flex-box,
+            .grid-box {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <h1>HTML & CSS Class</h1>
+            <p>Powered by <strong>BITBIZ NIG LIMITED</strong> — in collaboration with <strong>Tech & Co Hub</strong></p>
+            <div class="week-info">Week 7: Forms, Tables & Advanced CSS</div>
+            <div class="datetime" id="live-time"></div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Flashback Section -->
+        <section id="flashback">
+            <h2>Flashback: What We've Learned So Far</h2>
+
+            <div class="sub-topic">
+                <h3>1. Basic Structure of HTML</h3>
+                <p>The foundation of every web page starts with the <span class="highlight">DOCTYPE</span> declaration,
+                    followed by the <span class="highlight">&lt;html&gt;</span>, <span
+                        class="highlight">&lt;head&gt;</span>, and <span class="highlight">&lt;body&gt;</span> tags.
+                    This structure ensures browsers render the page correctly.</p>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;My Web Page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello, World!&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+
+            <div class="sub-topic">
+                <h3>2. Elements and Attributes</h3>
+                <p>An <strong>HTML element</strong> represents content (like <code>&lt;p&gt;</code> for paragraphs),
+                    while <strong>attributes</strong> add extra information, like <code>src</code>, <code>href</code>,
+                    or <code>alt</code>. Attributes improve accessibility and functionality.</p>
+                <pre><code>&lt;img src="logo.png" alt="Website Logo" width="150" loading="lazy"&gt;
+&lt;a href="https://bitbiz.com" target="_blank" rel="noopener"&gt;Visit BITBIZ&lt;/a&gt;</code></pre>
+            </div>
+
+            <div class="sub-topic">
+                <h3>3. Semantic HTML</h3>
+                <p>Semantic elements help describe the structure of a webpage meaningfully, improving SEO and
+                    accessibility. Examples include:</p>
+                <ul>
+                    <li><code>&lt;header&gt;</code> – for the top section of the page</li>
+                    <li><code>&lt;nav&gt;</code> – for navigation menus</li>
+                    <li><code>&lt;main&gt;</code> – for primary content</li>
+                    <li><code>&lt;section&gt;</code> – for grouped thematic content</li>
+                    <li><code>&lt;article&gt;</code> – for independent, self-contained articles</li>
+                    <li><code>&lt;aside&gt;</code> – for side content (e.g., sidebar)</li>
+                    <li><code>&lt;footer&gt;</code> – for the bottom section with copyright info</li>
+                </ul>
+            </div>
+
+            <div class="sub-topic">
+                <h3>4. CSS Basics</h3>
+                <p>CSS brings style and layout to HTML. Key concepts include:</p>
+                <ul>
+                    <li><b>Selectors</b> – Target elements (e.g., class, id, tag, attribute)</li>
+                    <li><b>Box Model</b> – Comprising content, padding, border, and margin</li>
+                    <li><b>Typography & Colors</b> – Fonts, sizes, colors, and backgrounds</li>
+                    <li><b>Positioning</b> – Static, relative, absolute, fixed, sticky</li>
+                    <li><b>Specificity & Cascade</b> – How styles are applied and overridden</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Today's Class -->
+        <section id="today">
+            <h2>Today's Class: Forms, Tables & Advanced CSS</h2>
+
+            <div class="sub-topic">
+                <h3>1. HTML Forms and Inputs</h3>
+                <p>Forms enable user interaction by collecting data. Key elements include <code>&lt;input&gt;</code>
+                    (with types like text, email, password, radio, checkbox),
+                    <code>&lt;textarea&gt;</code> for multi-line text, <code>&lt;select&gt;</code> for dropdowns, and
+                    <code>&lt;button&gt;</code> for submission.
+                    Always use <code>&lt;label&gt;</code> for accessibility and <code>required</code> for validation.
+                </p>
+
+                <div class="example">
+                    <form action="#" method="post" novalidate>
+                        <label for="name">Full Name:</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+                        <label for="email">Email Address:</label>
+                        <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" name="password" placeholder="Secure password" required
+                            minlength="8">
+
+                        <label>Gender:</label>
+                        <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem;">
+                            <label><input type="radio" name="gender" value="male" required> Male</label>
+                            <label><input type="radio" name="gender" value="female"> Female</label>
+                            <label><input type="radio" name="gender" value="other"> Other</label>
+                        </div>
+
+                        <label>Interests:</label>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+                            <label><input type="checkbox" name="interests" value="html"> HTML</label>
+                            <label><input type="checkbox" name="interests" value="css"> CSS</label>
+                            <label><input type="checkbox" name="interests" value="js"> JavaScript</label>
+                        </div>
+
+                        <label for="course">Choose a Course:</label>
+                        <select id="course" name="course" required>
+                            <option value="">-- Select --</option>
+                            <option value="html">HTML Fundamentals</option>
+                            <option value="css">CSS Basics</option>
+                            <option value="adv-css">Advanced CSS</option>
+                        </select>
+
+                        <label for="message">Message:</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Your thoughts..."></textarea>
+
+                        <button type="submit">Submit Form</button>
+                    </form>
+                </div>
+
+                <pre><code>&lt;form action="submit.html" method="post"&gt;
+  &lt;label for="name"&gt;Name:&lt;/label&gt;
+  &lt;input type="text" id="name" name="name" placeholder="John Doe" required&gt;
+  
+  &lt;label for="email"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" id="email" name="email" required&gt;
+  
+  &lt;label for="message"&gt;Message:&lt;/label&gt;
+  &lt;textarea id="message" name="message" rows="4"&gt;&lt;/textarea&gt;
+
+  &lt;label for="country"&gt;Country:&lt;/label&gt;
+  &lt;input type="text" id="country" name="country" value="Nigeria" readonly&gt;
+
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+
+            <div class="sub-topic">
+                <h3>2. Tables and Data Presentation</h3>
+                <p>Tables organize data in rows and columns. Use <code>&lt;caption&gt;</code> for titles,
+                    <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, and <code>&lt;tfoot&gt;</code> for
+                    structure. Style with CSS for better control and responsiveness.</p>
+
+                <div class="example">
+                    <table>
+                        <caption>Student Progress Dashboard</caption>
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Course</th>
+                                <th>Progress</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Blessing</td>
+                                <td>HTML Basics</td>
+                                <td>Completed</td>
+                                <td>A+</td>
+                            </tr>
+                            <tr>
+                                <td>John</td>
+                                <td>CSS Basics</td>
+                                <td>In Progress</td>
+                                <td>B</td>
+                            </tr>
+                            <tr>
+                                <td>Aisha</td>
+                                <td>Advanced CSS</td>
+                                <td>Starting Soon</td>
+                                <td>—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <pre><code>&lt;table&gt;
+  &lt;caption&gt;Student Progress&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Student&lt;/th&gt;
+      &lt;th&gt;Course&lt;/th&gt;
+      &lt;th&gt;Progress&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Blessing&lt;/td&gt;
+      &lt;td&gt;HTML Basics&lt;/td&gt;
+      &lt;td&gt;Completed&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+            </div>
+
+            <div class="sub-topic">
+                <h3>3. Advanced CSS: Flexbox & Grid</h3>
+                <p><b>Flexbox</b> is ideal for one-dimensional layouts (rows or columns), while <b>Grid</b> excels in
+                    two-dimensional layouts. They make responsive design easier and more predictable.</p>
+
+                <h4>Flexbox Layout Example</h4>
+                <div class="flex-example">
+                    <div class="flex-box">Flex Item 1</div>
+                    <div class="flex-box">Flex Item 2</div>
+                    <div class="flex-box">Flex Item 3</div>
+                </div>
+
+                <pre><code>.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.item {
+  flex: 1 1 200px;
+}</code></pre>
+
+                <h4>CSS Grid Layout Example</h4>
+                <div class="grid-example">
+                    <div class="grid-box">Grid 1</div>
+                    <div class="grid-box">Grid 2</div>
+                    <div class="grid-box">Grid 3</div>
+                    <div class="grid-box">Grid 4</div>
+                </div>
+
+                <pre><code>.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}</code></pre>
+            </div>
+
+            <div class="sub-topic">
+                <h3>4. CSS Transitions, Animations & Pseudo-classes</h3>
+                <p>Enhance interactivity with smooth transitions, keyframe animations, and powerful pseudo-classes like
+                    <code>:hover</code>, <code>:focus</code>, <code>:active</code>, <code>:nth-child()</code>, and more.
+                </p>
+
+                <div class="example">
+                    <button>Hover Me</button>
+                    <p style="font-size:0.9rem; margin-top:0.5rem;">Hover, focus, or click to see effects!</p>
+                </div>
+
+                <pre><code>button {
+  background: var(--primary);
+  color: white;
+  padding: 0.9rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent);
+  transform: translateY(-3px);
+}
+
+button:focus {
+  outline: 3px solid rgba(255, 0, 110, 0.4);
+  outline-offset: 2px;
+}
+
+button:active {
+  transform: translateY(0);
+}</code></pre>
+
+                <div class="example animated-box">
+                    <p>This box fades in and slides up on page load!</p>
+                </div>
+
+                <pre><code>@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animated {
+  animation: fadeInUp 1s ease-out;
+}</code></pre>
+
+                <h4>Pseudo-class Examples</h4>
+                <ul>
+                    <li><code>:hover</code> – when mouse is over element</li>
+                    <li><code>:focus</code> – when element has keyboard focus</li>
+                    <li><code>:active</code> – when element is being clicked</li>
+                    <li><code>:nth-child(odd)</code> – style odd rows in a list/table</li>
+                    <li><code>:first-child</code>, <code>:last-child</code> – target first/last items</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Exercises -->
+        <section id="exercises">
+            <h2>Exercises & Homework</h2>
+            <p>Practice makes perfect! Complete these tasks to master today's topics.</p>
+
+            <div class="sub-topic">
+                <h3>Exercise 1: Enhanced Registration Form</h3>
+                <p>Create a form with validation feedback using <code>:valid</code> and <code>:invalid</code>
+                    pseudo-classes. Add real-time character count for the message field.</p>
+            </div>
+
+            <div class="sub-topic">
+                <h3>Exercise 2: Responsive Product Table</h3>
+                <p>Build a product inventory table that stacks vertically on mobile. Use <code>@media</code> queries and
+                    <code>:nth-child()</code> to alternate row colors.</p>
+            </div>
+
+            <div class="sub-topic">
+                <h3>Exercise 3: Interactive Card Gallery</h3>
+                <p>Use Grid to create a 3-column card layout. Add hover animations, scale effects, and shadow
+                    transitions.</p>
+            </div>
+
+            <p><strong>Homework:</strong> Build a <em>Student Dashboard</em> combining a form (for profile update) and a
+                table (for course progress). Use Flexbox/Grid, animations, and responsive design. Submit by
+                <strong>Friday</strong>.</p>
+        </section>
+
+        <!-- Resources -->
+        <section id="resources">
+            <h2>Additional Resources</h2>
+            <ul>
+                <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank">MDN: HTML
+                        Documentation</a></li>
+                <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">MDN: CSS
+                        Documentation</a></li>
+                <li><a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank">CSS-Tricks:
+                        Complete Flexbox Guide</a></li>
+                <li><a href="https://css-tricks.com/snippets/css/complete-guide-grid/" target="_blank">CSS-Tricks:
+                        Complete Grid Guide</a></li>
+                <li><a href="https://web.dev/learn/forms/" target="_blank">Web.dev: Modern HTML Forms</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        © 2025 BITBIZ NIG LIMITED | Powered by Tech & Co Hub | All Rights Reserved.<br>
+        <small>Contact: info@bitbiz.com | Week 7 Class Materials</small>
+    </footer>
+
+    <script>
+        // Real-time Date & Time
+        function updateTime() {
+            const now = new Date();
+            const options = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                timeZoneName: 'short'
+            };
+            document.getElementById('live-time').textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        // Update immediately and every second
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        // Form submission feedback (demo)
+        document.querySelector('form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Form submitted successfully! (Demo only)');
+        });
+    </script>
+</body>
+
+</html>
